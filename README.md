@@ -3,8 +3,8 @@
 Custom firmware for the **Mobapad M12 HD** Joy-Con style controller (both halves), plus a tool
 that flashes it over Bluetooth LE from **macOS or Linux**.
 
-**New: `switch2-native-v2` fixes waking the console with Home. If you flashed the first release,
-[update](#version-2-update-if-you-flashed-the-first-release).**
+**New: `switch2-native-v3` fixes over-sensitive sticks on the rails. If you flashed an earlier
+release, [update](#version-3-update-if-you-flashed-an-earlier-release).**
 
 # ⚠️ USE AT YOUR OWN RISK ⚠️
 
@@ -44,16 +44,28 @@ stay paired after the console restarts. The Switch 2 protocol is not implemented
 **Home on the right half wakes the console over Bluetooth**, on or off the rails, as on stock
 firmware.
 
-Known limitation: charging while the console is fully powered off has not been checked.
+Known limitations:
 
-### Version 2: update if you flashed the first release
+* charging while the console is fully powered off has not been checked;
+* a stick calibration made in System Settings → Calibrate Control Sticks is not kept: it is lost
+  when the console sleeps or the half reconnects, as on stock firmware. The sticks do not need it.
 
-The current files are `switch2-native-v2`. The first release (`switch2-native`, without `-v2`)
-could stop waking the console with Home once the console had been asleep for about a minute.
-Version 2 fixes that.
+On the rails the sticks reach the edge of the calibration circle at the same travel as over
+Bluetooth, slightly before the end of travel. That margin is the stick range setting in the
+Mobapad app.
 
-To update, flash both halves with the `-v2` files, then attach them to the console. It shows
-"Paired" once for each half; that is expected and does not come back.
+### Version 3: update if you flashed an earlier release
+
+The current files are `switch2-native-v3`.
+
+* `switch2-native-v2` and the first release: on the rails the sticks reached full deflection at
+  about 60–70 % of travel. Version 3 fixes that; a manual stick calibration is no longer needed.
+* The first release (`switch2-native`, without a suffix) could also stop waking the console with
+  Home once the console had been asleep for about a minute. Fixed since version 2.
+
+To update, flash both halves with the `-v3` files. If you are coming from the first release, the
+console shows "Paired" once for each half when you attach them; that is expected and does not
+come back.
 
 ## `axisusb-autoconnect` and `axisusb`
 
@@ -130,13 +142,13 @@ and the flasher dies with `Abort trap: 6`. Allow Bluetooth when macOS asks.
 2. Flash the left half. Run this, then press any button on the half so that it shows up:
 
    ```
-   .venv/bin/python otaflash.py flash firmware/custom/M12-HD-L-0.33-switch2-native-v2.bin --address M12-HD-L --wait 60 --confirm
+   .venv/bin/python otaflash.py flash firmware/custom/M12-HD-L-0.33-switch2-native-v3.bin --address M12-HD-L --wait 60 --confirm
    ```
 
 3. Flash the right half the same way:
 
    ```
-   .venv/bin/python otaflash.py flash firmware/custom/M12-HD-R-0.33-switch2-native-v2.bin --address M12-HD-R --wait 60 --confirm
+   .venv/bin/python otaflash.py flash firmware/custom/M12-HD-R-0.33-switch2-native-v3.bin --address M12-HD-R --wait 60 --confirm
    ```
 
 Without `--confirm` the same command is a dry run that connects, runs every check and writes
@@ -154,8 +166,8 @@ an LXC or Docker container. No Python packages are needed.
 2. Flash, using the address you noted:
 
    ```
-   sudo python3 otaflash.py flash firmware/custom/M12-HD-L-0.33-switch2-native-v2.bin --address AA:BB:CC:DD:EE:FF --confirm
-   sudo python3 otaflash.py flash firmware/custom/M12-HD-R-0.33-switch2-native-v2.bin --address 11:22:33:44:55:66 --confirm
+   sudo python3 otaflash.py flash firmware/custom/M12-HD-L-0.33-switch2-native-v3.bin --address AA:BB:CC:DD:EE:FF --confirm
+   sudo python3 otaflash.py flash firmware/custom/M12-HD-R-0.33-switch2-native-v3.bin --address 11:22:33:44:55:66 --confirm
    ```
 
 ### Windows
@@ -181,7 +193,7 @@ that has always been enough to finish it.
 |---|---|
 | `firmware/custom/M12-HD-{L,R}-0.33-axisusb.bin` | gyro axis swap on USB only |
 | `firmware/custom/M12-HD-{L,R}-0.33-axisusb-autoconnect.bin` | automatic connection on the rails and gyro axis swap on USB |
-| `firmware/custom/M12-HD-{L,R}-0.33-switch2-native-v2.bin` | native Switch 2 protocol on USB |
+| `firmware/custom/M12-HD-{L,R}-0.33-switch2-native-v3.bin` | native Switch 2 protocol on USB |
 | `otaflash.py` | the flasher |
 | `att.py`, `att_bleak.py`, `jlfw.py`, `mobapad.py` | modules the flasher needs, keep them next to it |
 
