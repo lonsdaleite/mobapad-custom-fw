@@ -4,7 +4,7 @@ Custom firmware for the **Mobapad M12 HD** Joy-Con style controller (both halves
 that flashes it over Bluetooth LE from **macOS or Linux**.
 
 **New: `switch2-native-v3` fixes over-sensitive sticks on the rails. If you flashed an earlier
-release, [update](#version-3-update-if-you-flashed-an-earlier-release).**
+release, [update](#updating-from-an-earlier-version).**
 
 # ⚠️ USE AT YOUR OWN RISK ⚠️
 
@@ -54,14 +54,15 @@ On the rails the sticks reach the edge of the calibration circle at the same tra
 Bluetooth, slightly before the end of travel. That margin is the stick range setting in the
 Mobapad app.
 
-### Version 3: update if you flashed an earlier release
+### Changelog
 
-The current files are `switch2-native-v3`.
+| Version | Changes |
+|---|---|
+| `switch2-native-v3` (current) | Sticks on the rails reach full deflection at the same travel as over Bluetooth; earlier versions reached it at about 60–70 % of travel. A manual stick calibration is no longer needed. |
+| `switch2-native-v2` | Home wakes the console reliably; the first release could stop waking it once the console had been asleep for about a minute. |
+| `switch2-native` | First release: native Switch 2 protocol on the rails. |
 
-* `switch2-native-v2` and the first release: on the rails the sticks reached full deflection at
-  about 60–70 % of travel. Version 3 fixes that; a manual stick calibration is no longer needed.
-* The first release (`switch2-native`, without a suffix) could also stop waking the console with
-  Home once the console had been asleep for about a minute. Fixed since version 2.
+### Updating from an earlier version
 
 To update, flash both halves with the `-v3` files. If you are coming from the first release, the
 console shows "Paired" once for each half when you attach them; that is expected and does not
