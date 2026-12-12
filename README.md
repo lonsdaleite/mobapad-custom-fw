@@ -3,8 +3,17 @@
 Custom firmware for the **Mobapad M12 HD** Joy-Con style controller (both halves), plus a tool
 that flashes it over Bluetooth LE from **macOS or Linux**.
 
-**New: `switch2-native-v3` fixes over-sensitive sticks on the rails. If you flashed an earlier
-release, [update](#updating-from-an-earlier-version).**
+> [!IMPORTANT]
+> **Mobapad has released official firmware 0.46 with the native Switch 2 protocol everywhere:
+> on the rails and over Bluetooth. For most people there is little reason to use this custom
+> firmware any more. Install 0.46 with the official Mobapad app instead.**
+>
+> 0.46 drops Switch 1 support, and the app connects to a half only while it is on the rails.
+> If you need either of those, stay on 0.33 or this firmware. A half running this firmware
+> reports version 0.33, so the app offers 0.46 directly.
+
+`switch2-native-v3` fixes over-sensitive sticks on the rails. If you flashed an earlier
+release, [update](#updating-from-an-earlier-version).
 
 # ⚠️ USE AT YOUR OWN RISK ⚠️
 
