@@ -22,6 +22,6 @@ SOFTWARE.
 
 ---
 
-The firmware images under firmware/ are modified builds of Mobapad's stock
-M12 HD firmware. The modifications are covered by this license; the stock
-firmware they are based on belongs to its vendor and is not.
+This license applies to the tools in this repository. The firmware images
+under firmware/ are modified builds of Mobapad's stock firmware and are not
+covered by it.
